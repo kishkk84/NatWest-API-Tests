@@ -15,7 +15,7 @@ It validates the API endpoints by performing CRUD operations and asserting the r
 
 ## Restful APIs & Endpoints
 
-All API tests in this project are based on the LMS endpoints documented
+All API tests in this project are based on the API endpoints documented
 at: [API Docs](https://restful-api.dev/)
 
 ## Test scenarios
@@ -24,7 +24,6 @@ The test suite includes various scenarios to validate key API functionalities:
 
 - Positive scenarios
 - Negative scenarios
-- Authentication scenarios
 - Response validation (status codes, bodies, messages, etc.)
 
 ## Running the tests
