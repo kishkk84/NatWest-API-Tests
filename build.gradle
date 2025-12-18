@@ -1,0 +1,70 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
+}
+
+group = 'com.natwest'
+version = '0.0.1-SNAPSHOT'
+description = 'NatWest API Testing'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+	implementation "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+	implementation "io.cucumber:cucumber-core:${cucumberVersion}"
+	implementation "io.cucumber:cucumber-java:${cucumberVersion}"
+	implementation "io.cucumber:cucumber-spring:${cucumberVersion}"
+	implementation "io.rest-assured:rest-assured:${restAssured}"
+	implementation "org.projectlombok:lombok:${lombokVersion}"
+	implementation "net.java.dev.jna:jna:${jnaVersion}"
+	implementation "net.masterthought:cucumber-reporting:${cucumberReportingVersion}"
+
+	testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+	testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitJupiterVersion}"
+
+	testImplementation "org.junit.jupiter:junit-jupiter-api:${junitJupiterVersion}"
+	testImplementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+	testImplementation "org.junit.platform:junit-platform-engine:${junitApiSuiteVersion}"
+	testImplementation "org.junit.platform:junit-platform-commons:${junitApiSuiteVersion}"
+	testImplementation "org.junit.platform:junit-platform-launcher:${junitApiSuiteVersion}"
+	testImplementation "org.junit.platform:junit-platform-suite-api:${junitApiSuiteVersion}"
+	testImplementation "org.junit.platform:junit-platform-suite-engine:${junitApiSuiteVersion}"
+	testImplementation "org.junit.platform:junit-platform-suite-commons:${junitApiSuiteVersion}"
+	testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+	testImplementation "net.java.dev.jna:jna-platform:${jnaVersion}"
+}
+
+tasks.test {
+	useJUnitPlatform()
+	def byteBuddyAgentJar = fileTree("${gradle.gradleUserHomeDir}/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.17.7").matching {
+		include "**/byte-buddy-agent-1.17.7.jar"
+	}.singleFile
+
+	jvmArgs = [
+			"-Dfile.encoding=UTF-8",
+			"-javaagent:${byteBuddyAgentJar.absolutePath}"
+	]
+	systemProperty 'file.encoding', 'UTF-8'
+}
+
+tasks.register('generateCucumberHtmlReport', JavaExec) {
+	group = 'reporting'
+	description = 'Generate Cucumber HTML report'
+
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass.set('com.natwest.apitest.utils.ReportGenerator')
+
+	dependsOn test
+}

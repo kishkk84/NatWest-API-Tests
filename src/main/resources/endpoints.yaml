@@ -1,0 +1,11 @@
+# OBJECTS
+
+#### POST ####
+restful.api.addObject: /objects
+
+####  GET ####
+restful.api.listAllObjects: /objects
+restful.api.getAnObject: /objects/{id}
+
+####  DELETE ####
+restful.api.deleteAnObject: /objects/{id}
